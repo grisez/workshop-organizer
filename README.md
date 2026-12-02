@@ -42,11 +42,19 @@ To compile and run the application locally, follow these steps:
    ```
    For production, package the application as WAR and use a tomcat server
 
-To run correctly the application with docker after you building it with tag workshop-organizer, run the following
+### Run with Docker
+
+Requires Docker with Compose v2. The command below builds the image, starts PostgreSQL, then starts the API once the database is healthy:
 
 ```bash
-docker compose up -d
+docker compose up -d --build
 ```
+
+- API: `http://localhost:8080/api/workshops` and `http://localhost:8080/api/notions`
+- Swagger UI: `http://localhost:8080`
+- Data is kept in the `db-data` volume: `docker compose down -v` removes it.
+
+The database credentials default to the values of `application.properties`. Override them with the `POSTGRES_DB`, `POSTGRES_USER` and `POSTGRES_PASSWORD` variables, in the shell or in a `.env` file next to `docker-compose.yml`.
 
 ## Configuration
 
