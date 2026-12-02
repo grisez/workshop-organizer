@@ -1,0 +1,14 @@
+.git
+.gradle
+.idea
+build
+bin
+out
+test-results
+src/main/java-generated
+k8s
+db
+Dockerfile
+docker-compose.yml
+*.md
+.env
