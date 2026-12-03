@@ -31,7 +31,7 @@ public class WorkshopController implements WorkshopsApi {
     @Override
     public ResponseEntity<List<Workshop>> listWorkshops(Integer limit) {
 
-        List<Workshop> result = service.getAll();
+        List<Workshop> result = service.getAll(limit);
 
         return ResponseEntity.ok(result);
     }

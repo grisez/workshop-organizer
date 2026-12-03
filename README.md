@@ -42,11 +42,19 @@ To compile and run the application locally, follow these steps:
    ```
    For production, package the application as WAR and use a tomcat server
 
-To run correctly the application with docker after you building it with tag workshop-organizer, run the following
+### Run with Docker
+
+Requires Docker with Compose v2. The command below builds the image, starts PostgreSQL, then starts the API once the database is healthy:
 
 ```bash
-docker compose up -d
+docker compose up -d --build
 ```
+
+- API: `http://localhost:8080/api/workshops` and `http://localhost:8080/api/notions`
+- Swagger UI: `http://localhost:8080`
+- Data is kept in the `db-data` volume: `docker compose down -v` removes it.
+
+The database credentials default to the values of `application.properties`. Override them with the `POSTGRES_DB`, `POSTGRES_USER` and `POSTGRES_PASSWORD` variables, in the shell or in a `.env` file next to `docker-compose.yml`.
 
 ## Configuration
 
@@ -65,6 +73,12 @@ We take testing seriously! To verify the correctness of our application, run the
 ```
 
 During execution junit reports are generated in the `build/test-results/test` folder.
+
+To run the tests and gather their JUnit reports in `test-results/` (used by the CI):
+
+```bash
+./scripts/run-tests.sh
+```
 
 ## Packaging
 
@@ -94,3 +108,17 @@ To publish your application to a GitLab registry, follow these steps:
    Remember to replace placeholders with actual values specific to your project.
 
 Feel free to enhance this README with additional details, such as API endpoints, security considerations, and deployment instructions. Happy organizing! 🚀
+
+## CI/CD
+
+The GitHub Actions workflow `.github/workflows/ci.yml` is the same for the Angular and the Spring Boot applications: it detects the project type from the files of the repository.
+
+| Job | Runs on | What it does |
+| --- | --- | --- |
+| `test` | every push and pull request | runs `scripts/run-tests.sh` and shows the JUnit report in the run |
+| `build` | every push, once the tests pass | builds the Docker image and pushes it to `ghcr.io/<owner>/<repository>`, tagged `<branch>-<sha>`, `<branch>` and `sha-<sha>` |
+| `release` | push on `main` | runs semantic-release, then tags the image already built with the version and `latest` |
+
+Branches: work on `feature/*`, merged into `develop` by pull request; `develop` is merged into `main` to release.
+
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/): semantic-release reads them to compute the next version (`fix` → patch, `feat` → minor, `BREAKING CHANGE` → major), writes it in the project files and `CHANGELOG.md`, and creates the GitHub release. Its configuration is in `.releaserc.json`.
