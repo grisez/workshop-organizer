@@ -66,4 +66,22 @@ public class WorkshopServiceTest {
         Assertions.assertNotNull(result);
         Assertions.assertNotNull(result.getId());
     }
+
+    @Test
+    void getAllReturnsAtMostTheRequestedNumberOfWorkshops() {
+
+        Mockito.when(workshopRepository.findAll())
+                .thenReturn(List.of(workshopCreated, workshopCreated, workshopCreated));
+
+        Assertions.assertEquals(2, workshopService.getAll(2).size());
+    }
+
+    @Test
+    void getAllReturnsEveryWorkshopWithoutLimit() {
+
+        Mockito.when(workshopRepository.findAll())
+                .thenReturn(List.of(workshopCreated, workshopCreated, workshopCreated));
+
+        Assertions.assertEquals(3, workshopService.getAll(null).size());
+    }
 }
