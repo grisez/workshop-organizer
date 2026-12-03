@@ -9,7 +9,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
 @Service
@@ -32,13 +31,8 @@ public class NotionService {
 
     public List<Notion> getAll(Integer limit) {
 
-        Stream<NotionModel> notions = StreamSupport.stream(repository.findAll().spliterator(), false);
-
-        if (limit != null && limit > 0) {
-            notions = notions.limit(limit);
-        }
-
-        return notions
+        return StreamSupport.stream(repository.findAll().spliterator(), false)
+                .limit(ListLimit.of(limit))
                 .map(w -> mapper.map(w, Notion.class))
                 .collect(Collectors.toList());
     }
