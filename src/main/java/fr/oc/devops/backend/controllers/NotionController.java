@@ -29,9 +29,9 @@ public class NotionController implements NotionsApi {
     }
 
     @Override
-    public ResponseEntity<List<Notion>> listNotions() {
+    public ResponseEntity<List<Notion>> listNotions(Integer limit) {
 
-        List<Notion> result = service.getAll();
+        List<Notion> result = service.getAll(limit);
 
         return ResponseEntity.ok(result);
     }
