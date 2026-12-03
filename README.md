@@ -74,6 +74,12 @@ We take testing seriously! To verify the correctness of our application, run the
 
 During execution junit reports are generated in the `build/test-results/test` folder.
 
+To run the tests and gather their JUnit reports in `test-results/` (used by the CI):
+
+```bash
+./scripts/run-tests.sh
+```
+
 ## Packaging
 
 When you’re ready to package the application for deployment, create a deployable WAR file:
