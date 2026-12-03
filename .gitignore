@@ -42,3 +42,6 @@ java-generated/
 
 # Local Docker Compose settings
 .env
+
+# Test reports
+test-results/
