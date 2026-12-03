@@ -10,7 +10,6 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 
 @Service
@@ -45,13 +44,8 @@ public class WorkshopService {
 
     public List<Workshop> getAll(Integer limit) {
 
-        Stream<WorkshopModel> workshops = StreamSupport.stream(workshopRepository.findAll().spliterator(), false);
-
-        if (limit != null && limit > 0) {
-            workshops = workshops.limit(limit);
-        }
-
-        return workshops
+        return StreamSupport.stream(workshopRepository.findAll().spliterator(), false)
+                .limit(ListLimit.of(limit))
                 .map(w -> mapper.map(w, Workshop.class))
                 .collect(Collectors.toList());
     }
