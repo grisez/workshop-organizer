@@ -14,6 +14,8 @@ import org.mockito.Spy;
 import org.modelmapper.ModelMapper;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
+import java.util.List;
+
 @ExtendWith(SpringExtension.class)
 public class NotionServiceTest {
 
@@ -50,5 +52,23 @@ public class NotionServiceTest {
         Assertions.assertNotNull(result);
         Assertions.assertNotNull(result.getName());
         Assertions.assertEquals(notionToCreate.getName(), result.getName());
+    }
+
+    @Test
+    void getAllReturnsAtMostTheRequestedNumberOfNotions() {
+
+        Mockito.when(notionRepository.findAll())
+                .thenReturn(List.of(notionCreated, notionCreated, notionCreated));
+
+        Assertions.assertEquals(2, notionService.getAll(2).size());
+    }
+
+    @Test
+    void getAllReturnsEveryNotionWithoutLimit() {
+
+        Mockito.when(notionRepository.findAll())
+                .thenReturn(List.of(notionCreated, notionCreated, notionCreated));
+
+        Assertions.assertEquals(3, notionService.getAll(null).size());
     }
 }
